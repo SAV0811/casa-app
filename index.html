@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Casa">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+/* VOICE: sobrio e silenzioso, come un'app di sistema: una risposta grande, il resto sottovoce.
+   IDEA: il quaderno dei conti, ridotto all'essenziale: una data, una linea, poche righe.
+   PICTURE: la data della casa scritta grande e, sotto, una sola linea sottile della liquidità con le due tappe.
+   COLOUR and TYPE: grigio di sistema, bianco, inchiostro; un solo accento verde-petrolio #0b6e65; font di sistema (SF).
+   LAYOUT: colonna unica, liste raggruppate in stile iOS, barra di schede traslucida in basso. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#86868b,#8e8e93);--line:light-dark(#e5e5ea,#2c2c2e);--fill:light-dark(#eeeef0,#2c2c2e);--acc:light-dark(#0b6e65,#4fd1c0);--ok:var(--acc);--warn:light-dark(#b26a00,#ffb340);--no:light-dark(#c4302b,#ff6961)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+header,main{max-width:640px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
+header{padding-top:calc(28px + env(safe-area-inset-top))}
+.eyebrow{font-size:13px;color:var(--mut);margin:0}
+h1{font:600 clamp(34px,10vw,46px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;letter-spacing:-.02em;margin:4px 0 6px;text-wrap:balance}
+.sub{color:var(--mut);font-size:15px;margin:0}.sub b{color:var(--ink);font-weight:600}
+h2{font-size:13px;font-weight:500;color:var(--mut);margin:28px 4px 8px}
+h2.t{font-size:22px;color:var(--ink);font-weight:600;margin:24px 0 10px;letter-spacing:-.01em}
+.fig{position:relative;height:190px;margin:18px -6px 0}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.grp{background:var(--card);border-radius:14px;overflow:hidden}
+.grp>*{padding-inline:16px}
+.row{display:flex;justify-content:space-between;gap:14px;padding-block:12px;align-items:baseline;position:relative}
+.grp>.row+.row::before,.grp>*+*::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--line)}
+.grp>*{position:relative}
+.row .v{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+.row .s{color:var(--mut);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:22px}
+.k{background:var(--card);padding:14px 16px}
+.k b{display:block;font-size:22px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.k span{font-size:13px;color:var(--mut);display:block}
+.bud{padding-block:12px}.bud .row{padding:0}
+.bar{height:4px;background:var(--fill);border-radius:2px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--acc);border-radius:2px}.bar i.over{background:var(--no)}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 4px 6px}
+input,select,textarea{font:inherit;font-size:17px;width:100%;min-height:46px;padding:10px 14px;border:0;border-radius:12px;background:var(--card);color:var(--ink);outline:none}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--acc);flex:none}
+.big{font-size:40px;font-weight:600;text-align:center;background:transparent;min-height:64px;letter-spacing:-.02em}
+button{font:inherit;font-size:16px;font-weight:500;min-height:46px;padding:10px 18px;border-radius:12px;border:0;background:var(--card);color:var(--acc);cursor:pointer}
+button.p{background:var(--acc);color:light-dark(#fff,#00201c)}
+.w{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:36px;padding:6px 14px;font-size:15px;font-weight:400;border-radius:18px;background:var(--card);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.verd{padding:22px 4px 6px}
+.verd h3{margin:0;font:600 30px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;letter-spacing:-.02em}
+.verd p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.verd.ok h3{color:var(--ok)}.verd.warn h3{color:var(--warn)}.verd.no h3{color:var(--no)}
+details summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+details[open]{padding-bottom:14px}
+.note{font-size:13px;color:var(--mut);margin:8px 4px}
+.x{background:none;color:var(--mut);min-height:32px;padding:0 4px;font-size:15px}
+.chk{display:flex;gap:12px;align-items:center;color:var(--ink);font-size:15px;margin:12px 0 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:light-dark(rgba(249,249,251,.82),rgba(22,22,24,.82));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);z-index:5}
+nav a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:4px;color:var(--mut);text-decoration:none;font-size:10.5px;font-weight:500;min-height:48px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current=page]{color:var(--acc)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));background:light-dark(rgba(29,29,31,.92),rgba(245,245,247,.95));color:var(--bg);padding:6px 6px 6px 16px;border-radius:14px;display:none;gap:8px;align-items:center;z-index:6;font-size:15px}
+#toast span{white-space:nowrap}#toast button{min-height:34px;background:transparent;color:light-dark(#7fe0d3,#0b6e65);padding:4px 10px}
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px}.seg button{flex:1;min-height:34px;padding:4px 6px;font-size:14px;color:var(--ink);background:none;border-radius:8px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tag{font-size:12px;color:var(--mut)}
+a{color:var(--acc)}
+@media(prefers-reduced-motion:no-preference){.verd{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style></head><body>
+<header id="hd"><p class="eyebrow">Casa</p><h1>…</h1></header>
+<main id="main"></main>
+<nav id="nav">
+<a href="#oggi"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/></svg>Oggi</a>
+<a href="#spese"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>Spese</a>
+<a href="#posso"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>Posso?</a>
+<a href="#prestiti"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14.5h4"/></svg>Prestiti</a>
+<a href="#imposta"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Imposta</a>
+</nav>
+<div id="toast" role="status"><span></span><button type="button">Annulla</button></div>
+<script>
+{
+// ===== ENGINE =====
+const DEF={
+ saldo:0, saldoData:'', entrateMeseCorrente:0, rateMeseGiaPagate:false,
+ stipendio:0, mensilita:13, premioLuglio:0,
+ cuscinetto:5000, penale:0.01, soglia:0.35, sogliaPrudente:0.33,
+ auto:{prezzo:0, mese:'2026-12', venduta:true, ricariche:0, assicurazione:0, meseAssic:'2027-04'},
+ mutuo:{tan:0.0288, anni:40, a:90000, b:120000, costiA:6445, costiB:6520},
+ cat:[
+  {id:'vita',nome:'Bar, cibo e sigarette',budget:80,per:'sett'},
+  {id:'online',nome:'Acquisti online e regali',budget:30,per:'mese'},
+  {id:'barbiere',nome:'Barbiere',budget:86,per:'mese'},
+  {id:'laser',nome:'Laser',budget:70,per:'mese',fino:'2027-06'},
+  {id:'palestra',nome:'Palestra',budget:35,per:'mese'},
+  {id:'abbon',nome:'Abbonamenti e telefono',budget:133,per:'mese'},
+  {id:'trasporti',nome:'Trasporti',budget:50,per:'mese',dopoVendita:true},
+  {id:'imprevisti',nome:'Imprevisti e pratiche',budget:100,per:'mese'},
+  {id:'viaggi',nome:'Viaggi, concerti, eventi',budget:0,per:'mese'},
+  {id:'altro',nome:'Altro',budget:0,per:'mese'}],
+ prog:[],
+ prestiti:[]
+};
+const H=48; // mesi simulati
+const mi=s=>{const[y,m]=s.split('-').map(Number);return y*12+m-1};
+const ms=i=>`${Math.floor(i/12)}-${String(i%12+1).padStart(2,'0')}`;
+const ann=(P,i,n)=>n<=0?0:i?P*i/(1-(1+i)**-n):P/n;
+const pv=(r,i,n)=>n<=0?0:i?r*(1-(1+i)**-n)/i:r*n;
+const num=v=>v===''||v==null?NaN:+v;
+function rataMutuo(S,cap,extraTan=0){return ann(cap,(S.mutuo.tan+extraTan)/12,S.mutuo.anni*12)}
+function redditoBanca(S){return S.stipendio*S.mensilita/12}
+function budgetMese(c,m,S){ // budget mensile della categoria nel mese m
+ if(c.fino&&m>mi(c.fino))return 0;
+ if(c.dopoVendita&&m<=mi(S.auto.mese)&&!S.auto.venduta)return 0;
+ return c.per==='sett'?c.budget*52/12:c.budget;
+}
+function initLoans(S,m0){
+ return S.prestiti.map(p=>{
+  const i=(+p.tan||0)/12; const start=p.inizio?mi(p.inizio):m0; let end=p.fine?mi(p.fine):NaN;
+  let res=num(p.residuo);
+  if(isNaN(end)){ end= isNaN(res)?m0+120: m0+Math.max(1,Math.ceil(i? -Math.log(1-res*i/p.rata)/Math.log(1+i) : res/p.rata))-1; if(!isFinite(end))end=m0+480;}
+  if(isNaN(res)) res=p.rata*(end-Math.max(start,m0)+1);
+  return {id:p.id,nome:p.nome,rata:+p.rata,res,i,start,end,auto:p.auto,chiudi:p.chiudi,costo:num(p.costo),attivo:true};
+ });
+}
+// prepay necessario sul prestito auto per stare sotto la soglia con un mutuo M
+function prepayNeeded(L,S,M,soglia,m){
+ const car=L.find(l=>l.auto&&l.attivo&&l.end>=m);
+ const altre=L.filter(l=>!l.auto&&l.attivo&&l.end>=m&&l.res>0.5).reduce((a,l)=>a+l.rata,0);
+ const max=soglia*redditoBanca(S)-M-altre;
+ if(!car) return max>=0?0:Infinity;
+ if(car.rata<=max+1e-6) return 0;
+ if(max<=0) return car.res*(1+S.penale);
+ const n=car.end-m; return (car.res-pv(max,car.i,n))*(1+S.penale);
+}
+function applyPrepay(L,S,X,m){
+ const car=L.find(l=>l.auto&&l.attivo); if(!car||X<=0)return;
+ car.res-=X/(1+S.penale); const n=car.end-m; if(car.res<=0.5){car.res=0;car.attivo=false;return}
+ car.rata=ann(car.res,car.i,n);
+}
+// ctx: {spesoMese:{cat:€ nel mese corrente}, spesoPrimaSaldo:{cat:€}, extra:[{m,importo}], nuoviPrestiti:[{rata,start,end}], ricorr:[{importo,da,a}]}
+function simula(S,ctx={}){
+ const m0=mi(S.saldoData.slice(0,7)); const mv=mi(S.auto.mese);
+ const L=initLoans(S,m0).concat((ctx.nuoviPrestiti||[]).map(p=>({...p,res:p.rata*(p.end-p.start+1),i:0,auto:false,chiudi:false,attivo:true,nuovo:true})));
+ const M={a:rataMutuo(S,S.mutuo.a),b:rataMutuo(S,S.mutuo.b)};
+ let cash=+S.saldo; const rows=[]; let venduta=S.auto.venduta; let prepB=false;
+ // percorso 120k: estinzione extra separata
+ let cashB, LB, prepBdone=false;
+ for(let m=m0;m<m0+H;m++){
+  // entrate
+  let inc= m===m0? +S.entrateMeseCorrente : S.stipendio + ((m%12)===11?S.stipendio*(S.mensilita-12):0) + ((m%12)===6?S.premioLuglio:0);
+  // spese di vita
+  let out=0;
+  for(const c of S.cat){ let b=budgetMese(c,m,S);
+   const sp=((ctx.speso||{})[m]||{})[c.id]||0, pr=m===m0?((ctx.prima||{})[c.id]||0):0; b=Math.max(b,sp)-pr;
+   out+=b; }
+  for(const p of S.prog){ const s=mi(p.mese); if(m>=s && (p.ogni? (m-s)%p.ogni===0 : m===s)) out+=+p.importo; }
+  if(!venduta&&m<=mv){ out+=+S.auto.ricariche; if(m===mi(S.auto.meseAssic))out+=+S.auto.assicurazione; }
+  for(const e of ctx.extra||[]) if(e.m===m) out+=e.importo;
+  for(const r of ctx.ricorr||[]) if(m>=r.da&&m<=r.a) out+=r.importo;
+  // rate
+  let rate=0;
+  for(const l of L){ if(!l.attivo||m<l.start||m>l.end)continue; if(m===m0&&S.rateMeseGiaPagate&&!l.nuovo)continue;
+   const p=Math.min(l.rata,l.res*(1+l.i)); rate+=p; l.res=l.res*(1+l.i)-p; if(l.res<0.5||m===l.end){l.res=0;l.attivo=false;} }
+  cash+=inc-out-rate;
+  // vendita auto
+  let estinto=0;
+  if(!venduta&&m===mv){ venduta=true; cash+=+S.auto.prezzo; let pool=+S.auto.prezzo-S.cuscinetto;
+   for(const l of L) if(l.chiudi&&l.attivo&&l.res>0){ const c=isNaN(l.costo)?l.res*(l.i?1+S.penale:1):l.costo; pool-=c; cash-=c; estinto+=c; l.res=0; l.attivo=false; }
+   if(pool>0){ applyPrepay(L,S,pool,m); cash-=pool; estinto+=pool; }
+  }
+  const altre=L.filter(l=>l.attivo&&m+1>=l.start&&m+1<=l.end).reduce((a,l)=>a+l.rata,0);
+  rows.push({m,inc,out,rate,cash,estinto,rateNext:altre,L:L.map(l=>({...l}))});
+ }
+ return {m0,rows,M};
+}
+// obiettivo 90k: pronto quando cash - prepay(35%) >= cuscinetto + costi
+function goalA(S,sim){
+ const g=[]; for(const r of sim.rows){ const X=prepayNeeded(r.L,S,sim.M.a,S.soglia,r.m); g.push(r.cash-X-S.cuscinetto-S.mutuo.costiA); }
+ return cross(sim,g);
+}
+// obiettivo 120k: prima estinzione extra (soglia prudente), poi costi
+function goalB(S,ctx,base){
+ base=base||simula(S,ctx); const g=[],path=[]; let done=false,mX=null,pay=0,offset=0,shift=null;
+ for(const r of base.rows){
+  if(shift&&r.m<=shift.end) offset+=shift.d;
+  let cash=r.cash+offset;
+  if(!done && (S.auto.venduta||r.m>=mi(S.auto.mese))){
+   const X=Math.ceil(prepayNeeded(r.L,S,base.M.b,S.sogliaPrudente,r.m)/100)*100;
+   if(X===0) done=true;
+   else if(isFinite(X)&&cash-S.cuscinetto>=X){ done=true; mX=r.m; pay=X;
+    const car=r.L.find(l=>l.auto&&l.attivo); const n=car.end-r.m; const nr=car.res-X/(1+S.penale);
+    shift={d:car.rata-(nr>0.5?ann(nr,car.i,n):0),end:car.end}; offset-=X; cash-=X; }
+  }
+  path.push(cash);
+  g.push(done? cash-S.cuscinetto-S.mutuo.costiB : -1e9);
+ }
+ const res=cross(base,g); res.estinzione=pay; res.meseEstinzione=mX; res.path=path; return res;
+}
+function cross(sim,g){
+ for(let k=0;k<g.length;k++) if(g[k]>=0){
+  let t=k; if(k>0&&g[k-1]>-1e8){ t=k-1+(-g[k-1])/(g[k]-g[k-1]); } else if(k===0) t=0;
+  return {m:sim.rows[k].m,t:sim.m0+t};
+ }
+ return {m:null,t:sim.m0+H+ (g.length?(-g[g.length-1])/Math.max(1,(g[g.length-1]-g[g.length-13])/12):0)};
+}
+
+// ===== UI =====
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F0=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const F2=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
+const eur=v=>Math.abs(v)>=1000?F0.format(v):F2.format(v);
+const pct=v=>(v*100).toLocaleString('it-IT',{maximumFractionDigits:1})+'%';
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const mName=m=>m==null?'oltre 4 anni':MESI[m%12]+' '+Math.floor(m/12);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const enc=o=>'CASA1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=s=>{s=s.replace(/\s+/g,'');if(!s.startsWith('CASA1.'))throw 0;return JSON.parse(decodeURIComponent(escape(atob(s.slice(6)))))};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');const last=ks.pop();ks.reduce((a,k)=>a[k],o)[last]=v};
+function merge(d,s){if(Array.isArray(d))return Array.isArray(s)?s:d;if(d&&typeof d==='object'){const r={...d};for(const k in s)r[k]=k in d?merge(d[k],s[k]):s[k];return r}return s===undefined?d:s}
+function weekStart(ds){const d=new Date(ds+'T12:00:00');const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+
+let synced=false;
+const soft=()=>{const a=document.activeElement;if(a&&M.contains(a)&&/INPUT|SELECT/.test(a.tagName)){a.addEventListener('blur',()=>setTimeout(soft,50),{once:true});return}render()};
+let S=clone(DEF), EXP=[], db=null, uid=null, ready=true, mode='locale', view='oggi';
+if(!S.saldoData)S.saldoData=today();
+try{const c=JSON.parse(localStorage.getItem('casa.S')||'null');if(c)S=merge(clone(DEF),c);const e=JSON.parse(localStorage.getItem('casa.E')||'null');if(e)EXP=e}catch(e){}
+
+function ctxOf(extra={}){
+ const m0=mi(S.saldoData.slice(0,7)), speso={}, prima={};
+ for(const e of EXP.concat(extra.log||[])){const m=mi(e.d.slice(0,7)); if(m<m0)continue;
+  (speso[m]??={})[e.cat]=(speso[m][e.cat]||0)+ +e.importo;
+  if(m===m0&&e.d<=S.saldoData&&!e.nuova) prima[e.cat]=(prima[e.cat]||0)+ +e.importo;}
+ return {speso,prima,nuoviPrestiti:extra.nuoviPrestiti||[],ricorr:extra.ricorr||[]};
+}
+function calc(extra){const ctx=ctxOf(extra);const sim=simula(S,ctx);const A=goalA(S,sim);const B=goalB(S,ctx,sim);return {sim,A,B,ctx}}
+const spent=(cat,from,to)=>EXP.filter(e=>e.cat===cat&&e.d>=from&&e.d<=to).reduce((a,e)=>a+ +e.importo,0);
+function catStatus(c,d=today()){
+ const mFrom=d.slice(0,7)+'-01', mTo=d.slice(0,7)+'-31';
+ const bm=budgetMese(c,mi(d.slice(0,7)),S);
+ if(c.per==='sett'){const ws=weekStart(d);const we=new Date(ws+'T12:00:00');we.setDate(we.getDate()+6);const wTo=we.getFullYear()+'-'+pad(we.getMonth()+1)+'-'+pad(we.getDate());
+  const sw=spent(c.id,ws,wTo), sm=spent(c.id,mFrom,mTo);return {per:'settimana',budget:+c.budget,speso:sw,resta:+c.budget-sw,bm,sm,restaM:bm-sm}}
+ const sm=spent(c.id,mFrom,mTo);return {per:'mese',budget:bm,speso:sm,resta:bm-sm,bm,sm,restaM:bm-sm}
+}
+const catById=id=>S.cat.find(c=>c.id===id)||S.cat[S.cat.length-1];
+const ratio=(rate)=>rate/redditoBanca(S);
+
+// ---------- salvataggio ----------
+let saveT=null, chain=Promise.resolve();
+function cache(){try{localStorage.setItem('casa.S',JSON.stringify(S));localStorage.setItem('casa.E',JSON.stringify(EXP))}catch(e){}}
+function save(){cache();if(!db||!ready)return;clearTimeout(saveT);saveT=setTimeout(()=>{const data={json:JSON.stringify(S),agg:Date.now()};chain=chain.then(()=>db.collection('data/users/'+uid).doc('impostazioni').set(data)).catch(e=>toast('Salvataggio non riuscito: riprova'))},600)}
+function addExp(e){if(!db)e.loc=1;EXP.push(e);cache();if(db&&uid)chain=chain.then(()=>db.collection('data/users/'+uid+'/lists/spese').doc(e.id).set(e)).catch(()=>toast('Spesa non sincronizzata'))}
+function delExp(id){const e=EXP.find(x=>x.id===id);EXP=EXP.filter(x=>x.id!==id);cache();if(db&&uid)chain=chain.then(()=>db.collection('data/users/'+uid+'/lists/spese').doc(id).delete()).catch(()=>{});return e}
+let toastT;function toast(msg,undo){const t=$('#toast');t.querySelector('span').textContent=msg;const b=t.querySelector('button');b.style.display=undo?'':'none';b.onclick=()=>{undo&&undo();t.style.display='none'};t.style.display='flex';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',undo?6000:3000)}
+
+// ---------- header + grafico ----------
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function header(R){
+ const {A,B}=R;
+ $('#hd').innerHTML=`<p class="eyebrow">Pronto per il mutuo da ${F0.format(S.mutuo.a)}</p>
+ <h1>${esc(cap(mName(A.m)))}</h1>
+ <p class="sub">Con ${F0.format(S.mutuo.b)}, lavori inclusi: <b>${esc(mName(B.m))}</b></p>
+ ${view==='oggi'&&+S.stipendio>0?'<div class="fig"><svg id="ch" role="img" aria-label="Liquidità prevista mese per mese"></svg></div>':''}`;
+ if(view==='oggi'&&+S.stipendio>0){const s=$('#ch');draw=()=>chart(s,R);ro.disconnect();ro.observe(s);draw()}
+}
+let draw=()=>{};const ro=new ResizeObserver(()=>draw());
+function chart(s,R){
+ const W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
+ const m0=R.sim.m0, end=Math.min(m0+H-1,Math.max(m0+18,(R.B.m??m0+30)+3));
+ const ys=R.B.path.slice(0,end-m0+1), n=ys.length, top=Math.max(...ys,S.cuscinetto+S.mutuo.costiB)*1.15;
+ const pl=6,pr=6,pt=24,pb=22, x=i=>pl+i*(W-pl-pr)/(n-1), y=v=>pt+(1-Math.max(0,v)/top)*(Hh-pt-pb);
+ const css=getComputedStyle(document.documentElement), C=k=>css.getPropertyValue(k).trim();
+ const acc=C('--acc'),mut=C('--mut'),line=C('--line');
+ const d=ys.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('');
+ let o=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${acc}" stop-opacity=".16"/><stop offset="1" stop-color="${acc}" stop-opacity="0"/></linearGradient></defs>`;
+ o+=`<line x1="${pl}" x2="${W-pr}" y1="${Hh-pb}" y2="${Hh-pb}" stroke="${line}"/>`;
+ o+=`<path d="${d}L${x(n-1)},${Hh-pb}L${x(0)},${Hh-pb}Z" fill="url(#gf)"/>`;
+ const yc=y(S.cuscinetto);o+=`<line x1="${pl}" x2="${W-pr}" y1="${yc}" y2="${yc}" stroke="${mut}" stroke-opacity=".6" stroke-dasharray="2 4"/><text x="${W-pr}" y="${yc-6}" text-anchor="end" font-size="11" fill="${mut}">cuscinetto ${F0.format(S.cuscinetto)}</text>`;
+ o+=`<path d="${d}" fill="none" stroke="${acc}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+ for(let i=0;i<n;i++){const m=m0+i;if(i===0||(m%12===0&&i>2))o+=`<text x="${i===0?pl:x(i)}" y="${Hh-5}" font-size="11" fill="${mut}" ${i===0?'':'text-anchor="middle"'}>${i===0&&m%12?MESI[m%12].slice(0,3)+' ':''}${Math.floor(m/12)}</text>`}
+ for(const [g,lab] of [[R.A,F0.format(S.mutuo.a/1000)+'k'],[R.B,F0.format(S.mutuo.b/1000)+'k']]){if(g.m==null||g.m>end)continue;const i=g.m-m0,cx=x(i),cy=y(ys[i]);
+  o+=`<circle cx="${cx}" cy="${cy}" r="9" fill="${acc}" fill-opacity=".15"/><circle cx="${cx}" cy="${cy}" r="4" fill="${acc}"/><text x="${Math.min(Math.max(cx,24),W-24)}" y="${cy-14}" text-anchor="middle" font-size="12" font-weight="600" fill="${C('--ink')}">${lab.replace(/\s?€/,'')}</text>`}
+ s.innerHTML=o;
+}
+// ---------- viste ----------
+function vOggi(R){
+ if(!(+S.stipendio>0))return `<h2>Benvenuto</h2><p>Per iniziare incolla il codice dei tuoi dati nella scheda <a href="#imposta">Imposta</a> (sezione Dati), oppure inserisci saldo, stipendio e prestiti a mano.</p>`;
+ const L0=initLoans(S,R.sim.m0), rateOra=L0.filter(l=>l.start<=R.sim.m0&&l.end>=R.sim.m0).reduce((a,l)=>a+l.rata,0);
+ const mv=mi(S.auto.mese), rs=R.sim.rows.find(r=>r.m===(S.auto.venduta?R.sim.m0:mv))||R.sim.rows[0];
+ const debito=R.sim.rows[0].L.reduce((a,l)=>a+l.res,0);
+ const vita=catStatus(S.cat[0]);
+ const minPost=Math.min(...R.B.path.filter((v,i)=>R.sim.rows[i].m>=mv||S.auto.venduta));
+ const ev=[];
+ if(!S.auto.venduta)ev.push([mv,`Vendita auto (${F0.format(S.auto.prezzo)}): si chiudono le rate piccole e scende la rata dell'auto`]);
+ if(R.B.meseEstinzione)ev.push([R.B.meseEstinzione,`Estinzione extra di ${F0.format(R.B.estinzione)} sul prestito auto, per la rata/reddito del mutuo da ${F0.format(S.mutuo.b)}`]);
+ ev.push([R.A.m,`Pronto per il mutuo da ${F0.format(S.mutuo.a)}`],[R.B.m,`Pronto per il mutuo da ${F0.format(S.mutuo.b)}`]);
+ for(const c of S.cat)if(c.fino)ev.push([mi(c.fino),`Finisce: ${c.nome} (−${F0.format(c.budget)} al mese)`]);
+ ev.sort((a,b)=>(a[0]??1e9)-(b[0]??1e9));
+ return `<div class="kpis">
+ <div class="k"><span>Sul conto</span><b>${eur(+S.saldo)}</b><span>al ${esc(S.saldoData.split('-').reverse().join('/'))}</span></div>
+ <div class="k"><span>Bar, cibo, sigarette</span><b>${eur(Math.max(0,vita.resta))}</b><span>rimasti questa settimana su ${F0.format(vita.budget)}</span></div>
+ <div class="k"><span>Rate al mese oggi</span><b>${eur(rateOra)}</b><span>${pct(ratio(rateOra))} del reddito</span></div>
+ <div class="k"><span>Debiti residui</span><b>${F0.format(debito)}</b><span>dopo le rate di questo mese</span></div></div>
+ <p class="note" style="margin-top:12px">${minPost>=S.cuscinetto-1?`Il cuscinetto da ${F0.format(S.cuscinetto)} resta intatto in tutte le previsioni dopo la vendita (minimo ${F0.format(minPost)}).`:`<b style="color:var(--no)">Attenzione: dopo la vendita la liquidità scende a ${F0.format(minPost)}, sotto il cuscinetto.</b>`} Rata/reddito dopo la vendita con il mutuo da ${F0.format(S.mutuo.a)}: ${pct(ratio(rs.rateNext+R.sim.M.a))} (soglia ${pct(S.soglia)}).</p>
+ <h2>Prossime tappe</h2><div class="grp">${ev.map(([m,t])=>`<div class="row"><span>${esc(t)}</span><span class="v s">${esc(mName(m))}</span></div>`).join('')}</div>
+ <h2>Limiti</h2>${budgetRows()}
+ ${R.sim.m0<mi(today().slice(0,7))||(Date.now()-new Date(S.saldoData+'T12:00:00'))>20*864e5?`<p class="note" style="color:var(--br)">Il saldo è vecchio: aggiornalo nella scheda Imposta per previsioni più precise.</p>`:''}`;
+}
+function budgetRows(){
+ return '<div class="grp">'+S.cat.map(c=>{const st=catStatus(c);if(st.budget<=0&&st.speso<=0)return '';const p=st.budget>0?Math.min(100,st.speso/st.budget*100):100,ov=st.speso>st.budget;
+ return `<div class="bud"><div class="row"><span>${esc(c.nome)}</span><span class="v ${ov?'':'s'}" ${ov?'style="color:var(--no)"':''}>${eur(st.speso)} di ${F0.format(st.budget)}${st.per==='settimana'?' a sett.':''}</span></div><div class="bar"><i class="${ov?'over':''}" style="width:${p}%"></i></div></div>`}).join('')+'</div>';
+}
+let selCat='vita', listM=null;
+function chipsHtml(sel,attr){return `<div class="chips">${S.cat.map(c=>`<button type="button" ${attr}="${esc(c.id)}" aria-pressed="${c.id===sel}">${esc(c.nome)}</button>`).join('')}</div>`}
+function vSpese(){
+ listM??=today().slice(0,7);
+ const items=EXP.filter(e=>e.d.startsWith(listM)).sort((a,b)=>b.d.localeCompare(a.d)||b.ts-a.ts);
+ const tot=items.reduce((a,e)=>a+ +e.importo,0);
+ return `<h2 class="t">Nuova spesa</h2><form id="fs"><input id="si" class="big" inputmode="decimal" placeholder="0 €" autocomplete="off" aria-label="Importo in euro">
+ <label>Categoria</label>${chipsHtml(selCat,'data-sc')}
+ <div class="g2"><div><label for="sn">Nota</label><input id="sn" maxlength="80" placeholder="Facoltativa"></div><div><label for="sd">Data</label><input id="sd" type="date" value="${today()}"></div></div>
+ <p style="margin-top:16px"><button class="p w" type="submit">Registra</button></p><p id="sres" class="note"></p></form>
+ <h2>Limiti</h2>${budgetRows()}
+ <h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${esc(cap(mName(mi(listM))))} · ${eur(tot)}</span><span style="display:flex;gap:6px"><button type="button" class="x" data-mm="-1" aria-label="Mese precedente">◀</button><button type="button" class="x" data-mm="1" aria-label="Mese successivo">▶</button></span></h2>
+ ${items.length?'<div class="grp">'+items.map(e=>`<div class="row" style="align-items:center"><span>${esc(e.nota||catById(e.cat).nome)}<br><span class="s">${esc(e.nota?catById(e.cat).nome+' · ':'')}${esc(e.d.split('-').reverse().slice(0,2).join('/'))}</span></span><span class="v">${eur(+e.importo)}<button type="button" class="x" data-del="${esc(e.id)}" aria-label="Elimina">✕</button></span></div>`).join('')+'</div>':'<p class="note">Nessuna spesa in questo mese.</p>'}`;
+}
+let P={imp:'',cat:'online',tipo:'una',n:10,tan:0,mesi:12};
+function vPosso(){
+ return `<h2 class="t">Posso permettermelo?</h2><form id="fp" autocomplete="off"><input id="pi" class="big" inputmode="decimal" placeholder="0 €" aria-label="Quanto costa in euro" value="${esc(P.imp)}">
+ <div><label>Come la paghi</label><div class="seg">${[['una','Subito'],['rate','A rate'],['mese','Ogni mese']].map(([k,t])=>`<button type="button" data-pt="${k}" aria-pressed="${P.tipo===k}">${t}</button>`).join('')}</div></div>
+ ${P.tipo==='rate'?`<div class="g2"><div><label for="pn">Numero di rate</label><input id="pn" inputmode="numeric" value="${P.n}"></div><div><label for="ptan">TAN % (0 se a tasso zero)</label><input id="ptan" inputmode="decimal" value="${P.tan}"></div></div>`:''}
+ ${P.tipo==='mese'?`<label for="pm">Per quanti mesi (0 = sempre)</label><input id="pm" inputmode="numeric" value="${P.mesi}">`:''}
+ <label>Categoria</label>${chipsHtml(P.cat,'data-pc')}</form><div id="pres"></div>`;
+}
+const pnum=v=>parseFloat(String(v).replace(/\./g,'').replace(',','.'))||0;
+function simPosso(){
+ const out=$('#pres');if(!out)return;const imp=pnum(P.imp);if(imp<=0){out.innerHTML='<p class="note">Scrivi un importo: vedi subito se rientra nei limiti e di quanto slittano gli obiettivi. Le spese dentro il budget non spostano nulla, perché il piano le conta già.</p>';return}
+ const R0=calc(), m0=R0.sim.m0, mNow=Math.max(m0,mi(today().slice(0,7))), c=catById(P.cat), st=catStatus(c);
+ let extra={}, rataNew=0, totale=imp;
+ if(P.tipo==='una')extra={log:[{d:today(),cat:c.id,importo:imp,nuova:1}]};
+ if(P.tipo==='rate'){const n=Math.max(1,Math.round(pnum(P.n)));const i=pnum(P.tan)/1200;rataNew=ann(imp,i,n);totale=rataNew*n;extra={nuoviPrestiti:[{nome:'nuovo',rata:rataNew,start:mNow+1,end:mNow+n}]}}
+ if(P.tipo==='mese'){const k=Math.round(pnum(P.mesi));extra={ricorr:[{importo:imp,da:mNow,a:k>0?mNow+k-1:m0+H}]};totale=k>0?imp*k:imp*12}
+ const R1=calc(extra);
+ const dA=(R1.A.t-R0.A.t)*30.44, dB=(R1.B.t-R0.B.t)*30.44;
+ const mv=mi(S.auto.mese), post=(R,i)=>R.sim.rows[i].m>=mv||S.auto.venduta;
+ const min1=Math.min(...R1.B.path.filter((v,i)=>post(R1,i)), ...R1.sim.rows.filter((r,i)=>post(R1,i)).map(r=>r.cash));
+ const fuori=P.tipo==='una'?Math.max(0,imp-Math.max(0,st.resta)):P.tipo==='mese'?Math.max(0,imp-Math.max(0,st.restaM)):imp;
+ const contoOra=+S.saldo-(P.tipo==='una'?imp:P.tipo==='mese'?imp:rataNew);
+ const giorni=d=>{d=Math.round(d);return d<=0?'invariato':d<45?`+${d} gg`:`+${(d/30.44).toLocaleString('it-IT',{maximumFractionDigits:1})} mesi`};const sh=m=>m==null?'oltre 4 anni':MESI[m%12].slice(0,3)+' '+Math.floor(m/12);
+ let cls,tit,msg;
+ if(min1<S.cuscinetto-1){cls='no';tit='No';msg=`Intacca il cuscinetto: dopo la vendita dell'auto la liquidità scenderebbe a ${F0.format(min1)}, sotto i ${F0.format(S.cuscinetto)} da non toccare.`}
+ else if(P.tipo==='rate'){cls='no';tit='Meglio di no';msg=`Niente nuovi acquisti a rate: la regola che ti sei dato è nessun nuovo acquisto a rate: la banca conta ogni rata nel rapporto rata/reddito.`}
+ else if(fuori<=0.005){cls='ok';tit='Sì';msg=`Rientra nel budget. Dopo questa spesa restano ${eur(st.resta-(P.tipo==='una'?imp:0))} per ${esc(c.nome.toLowerCase())} in questa ${st.per}. Gli obiettivi non si spostano.`}
+ else if(c.budget<=0&&P.tipo==='una'&&c.id==='viaggi'){cls='no';tit='Meglio di no';msg=`Viaggi ed eventi sono a zero nel piano: tutti i ${eur(imp)} sono fuori budget.`}
+ else if(dA<=7&&R1.A.m===R0.A.m){cls='warn';tit='Sì, con cautela';msg=`${eur(fuori)} sono oltre il limite di ${esc(c.nome.toLowerCase())}. Gli obiettivi slittano di pochi giorni e il mese resta lo stesso.`}
+ else {cls='no';tit='Meglio di no';msg=R1.A.m===R0.A.m?`${eur(fuori)} sono fuori budget: la casa slitta di ${Math.round(dA)} giorni.`:`${eur(fuori)} sono fuori budget e il mutuo da ${F0.format(S.mutuo.a)} passa da ${mName(R0.A.m)} a ${mName(R1.A.m)}.`}
+ const rs=r=>r.sim.rows.find(x=>x.m===(S.auto.venduta?m0:mv))||r.sim.rows[0];
+ const rr0=rs(R0).rateNext+R0.sim.M.a, rr1=rs(R1).rateNext+R1.sim.M.a+(P.tipo==='rate'&&rs(R1).m>=mNow+Math.round(pnum(P.n))?0:0);
+ out.innerHTML=`<div class="verd ${cls}"><h3>${tit}</h3><p>${msg}</p></div>
+ <div class="grp"><div class="row"><span>Mutuo ${F0.format(S.mutuo.a)}</span><span class="v">${esc(sh(R1.A.m))} · <b>${giorni(dA)}</b></span></div>
+ <div class="row"><span>Mutuo ${F0.format(S.mutuo.b)}</span><span class="v">${esc(sh(R1.B.m))} · <b>${giorni(dB)}</b></span></div>
+ <div class="row"><span>Minimo sul conto</span><span class="v">${F0.format(min1)}</span></div>
+ <div class="row"><span>Fuori budget</span><span class="v">${eur(fuori)}</span></div>
+ ${P.tipo!=='una'?`<div class="row"><span>Costo totale</span><span class="v">${eur(totale)}${P.tipo==='mese'&&!(pnum(P.mesi)>0)?' all\'anno':''}</span></div>`:''}
+ ${P.tipo==='rate'?`<div class="row"><span>Rata</span><span class="v">${eur(rataNew)} al mese</span></div><div class="row"><span>Rata/reddito con mutuo ${F0.format(S.mutuo.a)}</span><span class="v">${pct(ratio(rr0))} → <b>${pct(ratio(rr0+rataNew))}</b></span></div>`:''}</div>
+ ${P.tipo==='rate'?`<p class="note">Soglia della banca ${pct(S.soglia)}, prudente ${pct(S.sogliaPrudente)}.</p>`:''}
+ ${contoOra<0?`<p class="note" style="color:var(--no)">Sul conto oggi non ci sono abbastanza soldi (${eur(+S.saldo)}).</p>`:''}
+ ${P.tipo==='una'?`<p style="margin-top:16px"><button type="button" class="p w" id="preg">L'ho comprato: registra la spesa</button></p>`:''}
+ <p class="note">Le date dipendono dalle ipotesi del piano (stipendio, budget, vendita dell'auto). Gli slittamenti in giorni sono una stima: i soldi arrivano una volta al mese.</p>`;
+}
+function fld(k,lab,t='n',note=''){const v=getP(S,k);
+ if(t==='c')return `<label class="chk"><input type="checkbox" data-k="${k}" ${v?'checked':''}> ${lab}</label>`;
+ const val=t==='p'?+(v*100).toFixed(3):v;
+ return `<div><label for="f_${k}">${lab}</label><input id="f_${k}" data-k="${k}" data-t="${t}" ${t==='m'?'type="month"':t==='d'?'type="date"':t==='t'?'':'inputmode="decimal"'} value="${esc(val)}">${note?`<span class="note">${note}</span>`:''}</div>`}
+let openLoan=null;
+function vPrestiti(R){
+ const m0=R.sim.m0, L0=initLoans(S,m0), r0=R.sim.rows[0];
+ const mv=mi(S.auto.mese), rs=R.sim.rows.find(r=>r.m===(S.auto.venduta?m0:mv))||r0;
+ const tot=L0.filter(l=>l.start<=m0&&l.end>=m0).reduce((a,l)=>a+l.rata,0);
+ const resNow=id=>r0.L.find(l=>l.id===id);
+ const lf=(p,f,lab,t='n')=>`<div><label for="l_${p.id}_${f}">${lab}</label><input id="l_${p.id}_${f}" data-loan="${esc(p.id)}" data-f="${f}" ${t==='m'?'type="month"':t==='t'?'':'inputmode="decimal"'} value="${esc(f==='tan'?+(p.tan*100).toFixed(4):p[f])}"></div>`;
+ return `<div class="kpis" style="margin-top:8px"><div class="k"><span>Rate questo mese</span><b>${eur(tot)}</b><span>${pct(ratio(tot))} del reddito</span></div>
+ <div class="k"><span>Dopo la vendita</span><b>${eur(rs.rateNext)}</b><span>con mutuo ${F0.format(S.mutuo.a)}: ${pct(ratio(rs.rateNext+R.sim.M.a))}</span></div></div>
+ <h2>Prestiti e rate</h2><div class="grp">
+ ${S.prestiti.map(p=>{const l=L0.find(x=>x.id===p.id),n=resNow(p.id);return `<details data-open="${esc(p.id)}" ${openLoan===p.id?'open':''}><summary><div class="row"><span>${esc(p.nome)}<br><span class="s">fino a ${esc(mName(l.end))}${p.chiudi&&!S.auto.venduta?' · si chiude con la vendita':''}${p.auto?' · ridotto con la vendita':''}</span></span><span class="v">${eur(+p.rata)}<br><span class="s">resta ${eur(l.res)}</span></span></div></summary>
+ <div class="g2">${lf(p,'nome','Nome','t')}${lf(p,'rata','Rata (€)')}${lf(p,'residuo','Capitale residuo (€)')}${lf(p,'tan','TAN %')}${lf(p,'inizio','Prima rata da pagare','m')}${lf(p,'fine','Ultima rata','m')}</div>
+ <label class="chk"><input type="checkbox" data-loan="${esc(p.id)}" data-f="chiudi" ${p.chiudi?'checked':''}> Chiudi con i soldi della vendita dell'auto</label>
+ <label class="chk"><input type="checkbox" data-loan="${esc(p.id)}" data-f="auto" ${p.auto?'checked':''}> È il prestito da ridurre (estinzioni parziali)</label>
+ <p><button type="button" class="x" style="color:var(--no)" data-rmloan="${esc(p.id)}">Elimina</button></p></details>`}).join('')}</div>
+ <p><button type="button" id="addloan" class="w">Aggiungi prestito o rata</button></p>
+ <p class="note">Residuo vuoto con TAN 0 = rata × rate rimaste. Fine vuota = calcolata da residuo, rata e TAN.</p>
+ <h2>Vendita dell'auto</h2><div class="g2">${fld('auto.prezzo','Prezzo incassato (€)')}${fld('auto.mese','Mese della vendita','m')}${fld('auto.ricariche','Ricariche al mese fino alla vendita')}${fld('auto.assicurazione','Assicurazione se non venduta (€)')}</div>
+ ${fld('auto.venduta','Auto già venduta (poi aggiorna qui sopra i prestiti chiusi e la nuova rata)','c')}`;
+}
+function vImposta(){
+ return `<h2>Saldo di oggi</h2><div class="g2">${fld('saldo','Conto + Trade Republic (€)')}${fld('saldoData','Data del saldo','d')}</div>
+ ${fld('entrateMeseCorrente','Entrate ancora in arrivo questo mese (€)','n','Es. tredicesima a dicembre, premio a luglio. Lo stipendio già arrivato non va contato.')}
+ ${fld('rateMeseGiaPagate','Le rate di questo mese sono già state addebitate','c')}
+ <p><button type="button" id="oggiS" class="w">Ho aggiornato il saldo oggi</button></p>
+ <h2>Reddito</h2><div class="g2">${fld('stipendio','Stipendio netto (€)')}${fld('mensilita','Mensilità')}${fld('premioLuglio','Premio di luglio (€)')}${fld('cuscinetto','Cuscinetto (€)')}</div>
+ <h2>Mutuo</h2><div class="g2">${fld('mutuo.a','Mutuo piccolo (€)')}${fld('mutuo.costiA','Costi d\'acquisto (€)')}${fld('mutuo.b','Mutuo con lavori (€)')}${fld('mutuo.costiB','Costi d\'acquisto (€)')}${fld('mutuo.tan','TAN mutuo %','p')}${fld('mutuo.anni','Durata (anni)')}${fld('soglia','Soglia banca rata/reddito %','p')}${fld('sogliaPrudente','Soglia prudente %','p')}${fld('penale','Penale estinzione %','p')}</div>
+ <h2>Limiti di spesa</h2>${S.cat.map((c,i)=>`<div class="g2" style="align-items:end"><div><label for="c_${i}">${esc(c.nome)} (€ ${c.per==='sett'?'a settimana':'al mese'})</label><input id="c_${i}" inputmode="decimal" data-cat="${i}" data-f="budget" value="${esc(c.budget)}"></div><div><label for="cf_${i}">Fino a (vuoto = sempre)</label><input id="cf_${i}" type="month" data-cat="${i}" data-f="fino" value="${esc(c.fino||'')}"></div></div>`).join('')}
+ <h2>Spese programmate</h2>${S.prog.map((p,i)=>`<div class="g2"><div><label for="g_${i}">${esc(p.nome)} (€)</label><input id="g_${i}" inputmode="decimal" data-prog="${i}" data-f="importo" value="${esc(p.importo)}"></div><div><label for="gm_${i}">Mese${p.ogni?` (ogni ${p.ogni} mesi)`:''}</label><input id="gm_${i}" type="month" data-prog="${i}" data-f="mese" value="${esc(p.mese)}"></div></div>`).join('')}
+ <h2>Dati</h2><p class="note">I dati restano solo su questo telefono. Per spostarli o fare un backup copia il codice qui sotto e incollalo nell'altra app.</p>
+ <p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="exp" style="flex:1">Copia il codice dei dati</button><button type="button" id="imp" style="flex:1">Incolla un codice</button></p>
+ <div id="impbox"></div>
+ <p id="rst"><button type="button" id="reset" class="w" style="color:var(--no)">Cancella le impostazioni</button></p>`;
+}
+function render(){
+ const R=calc(); header(R);
+ for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+view),a.getAttribute('href')==='#'+view&&a.setAttribute('aria-current','page');
+ $('#main').innerHTML=view==='spese'?vSpese():view==='posso'?vPosso():view==='prestiti'?vPrestiti(R):view==='imposta'?vImposta():vOggi(R);
+ if(view==='posso')simPosso();
+}
+function route(){const h=location.hash.slice(1);view=['oggi','spese','posso','prestiti','imposta'].includes(h)?h:'oggi';render();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+// ---------- eventi ----------
+const M=$('#main');
+M.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b)return;const d=b.dataset;
+ if(d.sc){selCat=d.sc;M.querySelectorAll('[data-sc]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sc===selCat))}
+ else if(d.pc){P.cat=d.pc;M.querySelectorAll('[data-pc]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pc===P.cat));simPosso()}
+ else if(d.pt){P.tipo=d.pt;render();}
+ else if(d.mm){listM=ms(mi(listM)+ +d.mm);render()}
+ else if(d.del){const ex=delExp(d.del);render();toast('Spesa eliminata',()=>{addExp(ex);render()})}
+ else if(d.rmloan){const i=S.prestiti.findIndex(p=>p.id===d.rmloan);const old=S.prestiti[i];S.prestiti.splice(i,1);save();render();toast('Prestito eliminato',()=>{S.prestiti.splice(i,0,old);save();render()})}
+ else if(b.id==='addloan'){const id='p'+Date.now();S.prestiti.push({id,nome:'Nuovo prestito',rata:0,residuo:'',tan:0,inizio:'',fine:'',auto:false,chiudi:false,costo:''});openLoan=id;save();render()}
+ else if(b.id==='oggiS'){S.saldoData=today();save();render();toast('Data del saldo aggiornata a oggi')}
+ else if(b.id==='reset'){$('#rst').innerHTML='<span class="note">Impostazioni e prestiti vengono azzerati. Le spese registrate restano. Prima copia il codice dei dati come backup.</span><br><button type="button" class="p" id="reset2">Sì, azzera</button> <button type="button" id="reset0">Annulla</button>'}
+ else if(b.id==='reset0')render();
+ else if(b.id==='exp'){const code=enc({S,EXP});$('#impbox').innerHTML='<label for="code">Codice dei tuoi dati</label><textarea id="code" rows="4" readonly style="width:100%;font:13px monospace;border-radius:10px;padding:8px"></textarea>';$('#code').value=code;navigator.clipboard?.writeText(code).then(()=>toast('Codice copiato'),()=>{$('#code').select()})}
+ else if(b.id==='imp'){$('#impbox').innerHTML='<label for="code">Incolla qui il codice</label><textarea id="code" rows="4" style="width:100%;font:13px monospace;border-radius:10px;padding:8px"></textarea><p><button type="button" class="p" id="imp2">Importa</button></p><p class="note" id="impres"></p>'}
+ else if(b.id==='imp2'){try{const d=dec($('#code').value.trim());const oldS=S,oldE=EXP;if(d.S)S=merge(clone(DEF),d.S);if(Array.isArray(d.EXP))EXP=d.EXP;cache();render();toast('Dati importati',()=>{S=oldS;EXP=oldE;cache();render()})}catch(err){$('#impres').textContent='Codice non valido: copialo di nuovo per intero.'}}
+ else if(b.id==='reset2'){const old=S;S=clone(DEF);S.saldoData=today();save();render();toast('Valori iniziali ripristinati',()=>{S=old;save();render()})}
+ else if(b.id==='preg'){const imp=pnum(P.imp);addExp({id:'e'+Date.now(),d:today(),cat:P.cat,importo:Math.round(imp*100)/100,nota:'',ts:Date.now()});P.imp='';render();toast('Spesa registrata')}
+});
+M.addEventListener('toggle',e=>{const d=e.target.dataset;if(d&&d.open)openLoan=e.target.open?d.open:(openLoan===d.open?null:openLoan)},true);
+M.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='fs')return;const imp=pnum($('#si').value);if(imp<=0){$('#sres').textContent='Scrivi un importo.';return}
+ const before=calc();const ex={id:'e'+Date.now(),d:$('#sd').value||today(),cat:selCat,importo:Math.round(imp*100)/100,nota:$('#sn').value.trim().slice(0,80),ts:Date.now()};addExp(ex);
+ const after=calc(),st=catStatus(catById(selCat),ex.d),dA=Math.round((after.A.t-before.A.t)*30.44);
+ render();$('#sres').textContent=(st.resta>=0?`Registrata. Restano ${eur(st.resta)} questa ${st.per}.`:`Registrata. Sei oltre il limite di ${eur(-st.resta)}.`)+(dA>0?` La casa slitta di ${dA} giorn${dA===1?'o':'i'}.`:'');
+ toast('Spesa registrata',()=>{delExp(ex.id);render()})});
+M.addEventListener('input',e=>{const t=e.target;if(view==='posso'){if(t.id==='pi')P.imp=t.value;if(t.id==='pn')P.n=t.value;if(t.id==='ptan')P.tan=t.value;if(t.id==='pm')P.mesi=t.value;simPosso()}});
+M.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(!d.k&&!d.loan&&d.cat==null&&d.prog==null)return;
+ if(!ready&&db){toast('Attendi il caricamento dei dati');render();return}
+ const v=t.type==='checkbox'?t.checked:t.value, nv=x=>x===''?'':pnum(x);
+ if(d.k){setP(S,d.k,t.type==='checkbox'?v:(d.t==='n'?pnum(v):d.t==='p'?pnum(v)/100:v))}
+ else if(d.loan){const p=S.prestiti.find(x=>x.id===d.loan);if(!p)return;p[d.f]=t.type==='checkbox'?v:d.f==='tan'?pnum(v)/100:['nome','inizio','fine'].includes(d.f)?v:nv(v)}
+ else if(d.cat!=null){S.cat[+d.cat][d.f]=d.f==='fino'?(v||undefined):pnum(v)}
+ else if(d.prog!=null){S.prog[+d.prog][d.f]=d.f==='mese'?v:pnum(v)}
+ save();if(view==='prestiti')render();else header(calc());});
+
+// ---------- avvio e sincronizzazione ----------
+route();
+ready=true;
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+</script></body></html>
